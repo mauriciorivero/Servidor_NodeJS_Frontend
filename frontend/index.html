@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Carros</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Sistema de Gestión de Carros</h1>
+            <p>Administra tu inventario de vehículos</p>
+        </header>
+
+        <div class="bento-grid">
+            <div class="bento-item form-card">
+                <div class="card-header">
+                    <h2>Registrar Nuevo Carro</h2>
+                </div>
+                <form id="carroForm" class="carro-form">
+                    <div class="form-group">
+                        <label for="marca">Marca</label>
+                        <input type="text" id="marca" name="marca" placeholder="Ej: Toyota" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modelo">Modelo</label>
+                        <input type="text" id="modelo" name="modelo" placeholder="Ej: Corolla" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="anio">Año</label>
+                        <input type="number" id="anio" name="anio" placeholder="Ej: 2024" min="1900" max="2100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="placa">Placa</label>
+                        <input type="text" id="placa" name="placa" placeholder="Ej: ABC123" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <span>➕</span> Agregar Carro
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <span>🔄</span> Limpiar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bento-item stats-card">
+                <div class="stat-item">
+                    <div class="stat-icon"></div>
+                    <div class="stat-content">
+                        <h3 id="totalCarros">0</h3>
+                        <p>Total de Carros</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-item stats-card">
+                <div class="stat-item">
+                    <div class="stat-icon"></div>
+                    <div class="stat-content">
+                        <h3 id="ultimoRegistro">--</h3>
+                        <p>Último Registro</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-item list-card">
+                <div class="card-header">
+                    <h2>Lista de Carros</h2>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="🔍 Buscar por marca, modelo o placa...">
+                    </div>
+                </div>
+                
+                <div id="carrosList" class="carros-list">
+                    <div class="empty-state">
+                        <div class="empty-icon"></div>
+                        <p>No hay carros registrados</p>
+                        <small>Agrega tu primer carro usando el formulario</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Carro</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="editForm" class="carro-form">
+                <input type="hidden" id="editId">
+                
+                <div class="form-group">
+                    <label for="editMarca">Marca</label>
+                    <input type="text" id="editMarca" name="marca" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editModelo">Modelo</label>
+                    <input type="text" id="editModelo" name="modelo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editAnio">Año</label>
+                    <input type="number" id="editAnio" name="anio" min="1900" max="2100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editPlaca">Placa</label>
+                    <input type="text" id="editPlaca" name="placa" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <span>💾</span> Guardar Cambios
+                    </button>
+                    <button type="button" class="btn btn-secondary modal-close">
+                        <span>❌</span> Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/control.js"></script>
+</body>
+</html>
