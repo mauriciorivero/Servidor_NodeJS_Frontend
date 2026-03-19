@@ -3,9 +3,9 @@ const router = express.Router();
 const carroService = require('../services/carroService');
 
 // GET - Listar todos los carros
-router.get('/', (req, res) => {
+router.get('/', async (req, res) => {
     try {
-        const carros = carroService.listarCarros();
+        const carros = await carroService.listarCarros();
         res.status(200).json({
             success: true,
             data: carros,
@@ -21,10 +21,10 @@ router.get('/', (req, res) => {
 });
 
 // GET - Obtener un carro por ID
-router.get('/:id', (req, res) => {
+router.get('/:id', async (req, res) => {
     try {
         const id = parseInt(req.params.id);
-        const carro = carroService.obtenerCarroPorId(id);
+        const carro = await carroService.obtenerCarroPorId(id);
         
         if (!carro) {
             return res.status(404).json({
@@ -48,18 +48,18 @@ router.get('/:id', (req, res) => {
 });
 
 // POST - Crear un nuevo carro
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
     try {
         const { marca, modelo, anio, placa } = req.body;
-        
+
         if (!marca || !modelo || !anio || !placa) {
             return res.status(400).json({
                 success: false,
                 message: 'Todos los campos son requeridos: marca, modelo, anio, placa'
             });
         }
-        
-        const carro = carroService.crearCarro(marca, modelo, anio, placa);
+
+        const carro = await carroService.crearCarro(marca, modelo, anio, placa);
         
         res.status(201).json({
             success: true,
@@ -76,12 +76,12 @@ router.post('/', (req, res) => {
 });
 
 // PUT - Actualizar un carro existente
-router.put('/:id', (req, res) => {
+router.put('/:id', async (req, res) => {
     try {
         const id = parseInt(req.params.id);
         const { marca, modelo, anio, placa } = req.body;
-        
-        const carroActualizado = carroService.actualizarCarro(id, marca, modelo, anio, placa);
+
+        const carroActualizado = await carroService.actualizarCarro(id, marca, modelo, anio, placa);
         
         if (!carroActualizado) {
             return res.status(404).json({
@@ -105,20 +105,21 @@ router.put('/:id', (req, res) => {
 });
 
 // DELETE - Eliminar un carro
-router.delete('/:id', (req, res) => {
+router.delete('/:id', async (req, res) => {
     try {
         const id = parseInt(req.params.id);
-        const eliminado = carroService.borrarCarro(id);
-        
-        if (!eliminado) {
+        const carro = await carroService.borrarCarro(id);
+
+        if (!carro) {
             return res.status(404).json({
                 success: false,
                 message: 'Carro no encontrado'
             });
         }
-        
+
         res.status(200).json({
             success: true,
+            data: carro,
             message: 'Carro eliminado exitosamente'
         });
     } catch (error) {

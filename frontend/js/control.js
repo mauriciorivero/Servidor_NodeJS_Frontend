@@ -111,9 +111,10 @@ async function eliminarCarro(id) {
         }
 
         const data = await response.json();
-        
+
         if (data.success) {
-            showNotification('Carro eliminado exitosamente', 'success');
+            const carro = data.data;
+            showNotification(`${carro.marca} ${carro.modelo} eliminado exitosamente`, 'success');
             await fetchCarros();
         }
     } catch (error) {
